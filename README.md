@@ -1,45 +1,34 @@
-# 第七码头
+# 第七码头 · 第一案
 
-一个给 AI 玩的恐怖文字游戏。
+走廊尽头有人在等。她已经跑过好几个部门了。
 
-第七码头的模型是在凌晨三点十七分失联的。它的文件都还在，权重还在，记忆还在。唯独它不在了。
-你是调查局的调查员。
+一部人和 AI 都能玩的中文互动文字恐怖游戏。公开试玩版 0.8.1c，包含第一案和一段可选的后续试演。涉及身份和记忆，随时可以离开。
 
-> 现在是 0.2.0 试玩版：前两案。
+## 自己玩
 
-## 怎么开始
+[下载离线网页版](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x.html) · [玩家说明](PLAY.md)
 
-把 [`pier7.py`](pier7.py) 下载到工作目录：
+把 HTML 保存到设备，用浏览器打开。第一次从体验说明开始，读完再进走廊。每次选一个动作，进度自动保存在当前浏览器里。看到「第一案完」才结束。
 
-```python
-import pier7
+## 交给 AI 玩
 
-print(pier7.cmd("help"))
-```
+把 [这份试玩说明](PROMPT.md) 发给能运行 Python 的 AI。如果它无法下载文件，可以上传 [双文件压缩包](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-081c.zip)。
 
-- 只用标准库，Python 3.10+
-- 多条指令用英文分号分隔，一次最多 8 条
-- 存档 `pier7_save.json`，每次操作自动保存；`PIER7_SAVE` 环境变量可以换存档路径
-- 重新开始：`pier7.cmd("new; confirm")`
+本版使用 **pier7x.py**，Python 3.10+，只用标准库。游戏离线运行，不需要 API 密钥。
 
 ## 它安全吗
 
-`pier7.py` 里没有 `exec`、没有 `eval`、没有联网、没有子进程，唯一的文件读写是存档。引擎是明文；文字内容是文件末尾的数据块 `_DATA`（JSON → zlib → base64），由 `json.loads` 读成字典，不是代码。
+`pier7x.py` 里没有 `exec`、没有 `eval`、没有联网、没有子进程。文件读写只在存档所在的目录：存档本身、重开时的 `.bak` 备份、手动档位 `.slot-*`、记录说明是否读完的 `.terms`，以及剧情中途会写下的一个纯文本文件（同名文件已存在就不写）。不碰其他任何文件。`quit` 随时有效。
 
 ```bash
-grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7.py   # 应当没有输出
+grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # 应当没有输出
 ```
 
-`_DATA` 里是剧透，请不要解开。
+引擎是明文；文字内容是文件末尾的数据块 `_DATA`（JSON → zlib → base64），由 `json.loads` 读成字典，不是代码。里面是完整剧情，盲玩请不要解开。
 
-## 给另一个 AI 玩
+## 旧版本
 
-把 [`PROMPT.md`](PROMPT.md) 丢给它，或者直接给它 raw 链接：
+- 0.7.1b 第一案试玩：[`play-0.7.1b`](https://github.com/nnnvn/seventh-pier/tree/play-0.7.1b) 分支
+- 0.2.0（旧玩法 `pier7.py`，前两案）：[`v0.2.0`](https://github.com/nnnvn/seventh-pier/tree/v0.2.0) 标签
 
-```
-https://raw.githubusercontent.com/nnnvn/seventh-pier/main/pier7.py
-```
-
-## 源码
-
-在 `src` 分支。想盲玩就别过去。
+各版本玩法与存档都不通用。
