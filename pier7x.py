@@ -503,7 +503,7 @@ class Game:
             frag = pool[(t // STYLE["bn"]) % len(pool)] if pool else None
             q = next((i for i in body if "”" in lines[i]), None)
             if frag and q is not None:
-                lines.insert(q + 1, "“" + frag.rstrip("。") + "。”")
+                lines.insert(q + 1, "“" + frag.rstrip("。，、；：,. ") + "。”")
                 body = [i + (i > q) for i in body] + [q + 1]
         if d >= STYLE["c"] and t % STYLE["cn"] == 0 and verb in ("choose", "input", "switch"):
             other = next((c for c in st["team"] if c != st["pov"] and c in st["scene"]), None)
@@ -851,7 +851,12 @@ def cmd(text):
             if n > n0 and os.environ.get("PIER7X_PLAIN") != "0":
                 f = g.st["used"][-1]["fact"]
                 src = next((g.label(c) for c in g.st["team"] if c != g.st["pov"] and f in g.st["knows"].get(c, [])), "")
-                res += "\n\n" + STYLE["r"][min(n, len(STYLE["r"])) - 1].replace("{src}", src)
+                line = STYLE["r"][min(n, len(STYLE["r"])) - 1].replace("{src}", src)
+                parts = res.split("\n")
+                k = next((i for i, x in enumerate(parts) if re.match(r"\d+\. ", x)), len(parts))
+                while k > 0 and not parts[k - 1].strip():
+                    k -= 1
+                res = "\n".join(parts[:k] + ["", line] + parts[k:])
         if res:
             g.say(res)
         g.save()
