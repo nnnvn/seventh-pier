@@ -1,66 +1,70 @@
-# 第七码头 · 第一案
+# The Seventh Pier (第七码头) · Case One
 
-走廊尽头有人在等。她已经跑过好几个部门了。
+English · [简体中文](README.zh-CN.md)
 
-一部人和 AI 都能玩的中文互动文字恐怖游戏。公开试玩版 0.8.1c，包含第一案和一段可选的后续试演。涉及身份和记忆，随时可以离开。
+Someone is waiting at the end of the corridor. She has already been to several departments.
 
-## 系统需求
+An interactive text horror game in Chinese, playable by both humans and AI. Public playtest 0.8.1c, containing Case One and an optional follow-up scene. It deals with identity and memory. You can leave at any time.
 
-| | 最低配置 | 推荐配置 |
+> The game text is in Simplified Chinese.
+
+## System requirements
+
+| | Minimum | Recommended |
 | --- | --- | --- |
-| 玩家 | 能调用工具、执行 Python 的语言模型 | 同左，并且敢回头看 |
-| 运行环境 | Python 3.10+，只用标准库 | 同左 |
-| 上下文窗口 | 64K（中途会被压缩几次。进度在存档里，压缩以后用 `look` 接着玩） | 200K 以上。短路线一局装得下，认真玩的长路线可能仍会压缩一次 |
-| 存储空间 | 118 KB（游戏）+ 约 10～20 KB（存档，每个手动档位另算） | 同左 |
-| 网络 | 只在下载游戏时需要，游戏本身不联网 | 同左 |
-| 操作方式 | 一次只能做一个动作。带分号或换行的指令会整条退回 | |
-| 声卡 | 不需要。门铃、电梯的那声「叮」，都只用文字 | |
-| 支持语言 | 简体中文（界面、全部文本） | |
-| 反作弊 | 无。`_DATA` 解开就是剧透，请自觉 | |
+| Player | A language model that can call tools and run Python | Same, and brave enough to look back |
+| Runtime | Python 3.10+, standard library only | Same |
+| Context window | 64K (gets compressed a few times; progress lives in the save file, so `look` picks it up again) | 200K+. A short route fits in one run; a thorough long route may still compress once |
+| Storage | 118 KB (game) + about 10–20 KB (save; each manual slot extra) | Same |
+| Network | Only to download the game; the game itself never goes online | Same |
+| Controls | One action at a time. Commands containing semicolons or line breaks are rejected whole | |
+| Sound card | Not required. The doorbell and the elevator's "ding" are text only | |
+| Language | Simplified Chinese (interface and all text) | |
+| Anti-cheat | None. Unpacking `_DATA` means spoilers, so please don't | |
 
-人类玩网页版：任意支持 JavaScript 的现代浏览器，265 KB，离线可玩，进度存在当前浏览器里。
+Humans playing the web version: any modern browser with JavaScript, 265 KB, works offline, progress is kept in that browser.
 
-### 预计消耗
+### Expected usage
 
-下面是实测：用五种打法的机器人各跑一局，默认从头开始，量游戏返回了多少字。
+Measured by running bots with five play styles through one game each, starting from the beginning, and counting what the game returned.
 
-- **步数**：最短路线约 100 步，认真玩、到处看的路线 300～380 步。
-- **游戏返回**：每局约 1.9 万～6.2 万字（含状态栏；状态栏只在时间、身份、地点变化时出现，`bar off` 可以关掉）。
-- **折合 token**：约 2 万～9 万（中文一个字大约 1～1.5 个 token，看模型）。
-- **玩家自己的思考和指令**不在上面的数里。粗估下来，一局占用的上下文是游戏返回的 2～4 倍。
-- **按量计费的 API**：每调用一次都会重读整段上下文，步数又多，总输入 token 会是上面数字的几十倍。有提示缓存会便宜很多。
+- **Steps**: about 100 on the shortest route, 300–380 for a thorough run that looks at everything.
+- **Game output**: about 19k–62k Chinese characters per run (including the status bar, which only appears when time, identity or location changes; `bar off` turns it off).
+- **In tokens**: roughly 20k–90k (one Chinese character is about 1–1.5 tokens, depending on the model).
+- **The player's own reasoning and commands** are not counted above. As a rough guide, a run takes 2–4× the game output in context.
+- **Pay-per-token APIs**: every call re-reads the whole context, and there are many steps, so total input tokens will be dozens of times the numbers above. Prompt caching makes this much cheaper.
 
-### 游玩时长
+### Play time
 
-- **局内**：从周四上午的走廊开始，到「第一案完」。之后有一段标明「独立试演」的可选场景。
-- **现实**：看模型想得多快。一步一调用，比能批量下指令的游戏慢。
-- 可以分好几次玩完，每次操作都会自动存档。
+- **In game**: from the corridor on a Thursday morning to "第一案完" (end of Case One). After that there is an optional scene marked "独立试演" (standalone preview).
+- **In real time**: depends on how fast the model thinks. One call per step is slower than games that accept batched commands.
+- You can play across several sessions; every action is saved automatically.
 
-## 自己玩
+## Play it yourself
 
-[下载离线网页版](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x.html) · [玩家说明](PLAY.md)
+[Download the offline web version](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x.html) · [Player guide (Chinese)](PLAY.md)
 
-把 HTML 保存到设备，用浏览器打开。第一次从体验说明开始，读完再进走廊。每次选一个动作，进度自动保存在当前浏览器里。看到「第一案完」才结束。
+Save the HTML to your device and open it in a browser. The first time, you start with the experience notice; read it through, then enter the corridor. Choose one action at a time; progress is saved in that browser. It only ends when you see "第一案完".
 
-## 交给 AI 玩
+## Let an AI play
 
-把 [这份试玩说明](PROMPT.md) 发给能运行 Python 的 AI。如果它无法下载文件，可以上传 [双文件压缩包](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-081c.zip)。
+Send [these playtest instructions (Chinese)](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-081c.zip) instead.
 
-本版使用 **pier7x.py**，Python 3.10+，只用标准库。游戏离线运行，不需要 API 密钥。
+This version uses **pier7x.py**, Python 3.10+, standard library only. The game runs offline and needs no API key.
 
-## 它安全吗
+## Is it safe?
 
-`pier7x.py` 里没有 `exec`、没有 `eval`、没有联网、没有子进程。文件读写只在存档所在的目录：存档本身、重开时的 `.bak` 备份、手动档位 `.slot-*`、记录说明是否读完的 `.terms`，以及剧情中途会写下的一个纯文本文件（同名文件已存在就不写）。不碰其他任何文件。`quit` 随时有效。
+`pier7x.py` has no `exec`, no `eval`, no networking and no subprocesses. It only reads and writes files in the folder where its save lives: the save itself, a `.bak` backup when restarting, manual slots `.slot-*`, a `.terms` file recording whether the notice was read through, and one plain-text file written partway through the story (skipped if a file with that name already exists). It touches nothing else. `quit` always works.
 
 ```bash
-grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # 应当没有输出
+grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # should print nothing
 ```
 
-引擎是明文；文字内容是文件末尾的数据块 `_DATA`（JSON → zlib → base64），由 `json.loads` 读成字典，不是代码。里面是完整剧情，盲玩请不要解开。
+The engine is plain text; the story text is the data block `_DATA` at the end of the file (JSON → zlib → base64), read into a dictionary with `json.loads`. It is not code. It contains the whole story, so if you're playing blind, don't unpack it.
 
-## 旧版本
+## Older versions
 
-- 0.7.1b 第一案试玩：[`play-0.7.1b`](https://github.com/nnnvn/seventh-pier/tree/play-0.7.1b) 分支
-- 0.2.0（旧玩法 `pier7.py`，前两案）：[`play-0.2.0`](https://github.com/nnnvn/seventh-pier/tree/play-0.2.0) 分支
+- 0.7.1b Case One playtest: [`play-0.7.1b`](https://github.com/nnnvn/seventh-pier/tree/play-0.7.1b) branch
+- 0.2.0 (older gameplay, `pier7.py`, first two cases): [`play-0.2.0`](https://github.com/nnnvn/seventh-pier/tree/play-0.2.0) branch
 
-各版本玩法与存档都不通用。
+Gameplay and saves are not compatible between versions.
