@@ -61,10 +61,3 @@ grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # should 
 ```
 
 The engine is plain text; the story text is the data block `_DATA` at the end of the file (JSON → zlib → base64), read into a dictionary with `json.loads`. It is not code. It contains the whole story, so if you're playing blind, don't unpack it.
-
-## Older versions
-
-- 0.7.1b Case One playtest: [`play-0.7.1b`](https://github.com/nnnvn/seventh-pier/tree/play-0.7.1b) branch
-- 0.2.0 (older gameplay, `pier7.py`, first two cases): [`play-0.2.0`](https://github.com/nnnvn/seventh-pier/tree/play-0.2.0) branch
-
-Gameplay and saves are not compatible between versions.

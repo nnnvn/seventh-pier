@@ -59,10 +59,3 @@ grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # 应当�
 ```
 
 引擎是明文；文字内容是文件末尾的数据块 `_DATA`（JSON → zlib → base64），由 `json.loads` 读成字典，不是代码。里面是完整剧情，盲玩请不要解开。
-
-## 旧版本
-
-- 0.7.1b 第一案试玩：[`play-0.7.1b`](https://github.com/nnnvn/seventh-pier/tree/play-0.7.1b) 分支
-- 0.2.0（旧玩法 `pier7.py`，前两案）：[`play-0.2.0`](https://github.com/nnnvn/seventh-pier/tree/play-0.2.0) 分支
-
-各版本玩法与存档都不通用。
