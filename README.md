@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 Someone is waiting at the end of the corridor. She has already been to several departments.
 
-An interactive text horror game in Chinese, playable by both humans and AI. Public playtest 0.8.1c, containing Case One and an optional follow-up scene. It deals with identity and memory. You can leave at any time.
+An interactive text horror game in Chinese, playable by both humans and AI. Public playtest 0.8.1c, containing Case One. It deals with identity and memory. You can leave at any time.
 
 > The game text is in Simplified Chinese.
 
@@ -36,7 +36,7 @@ Measured by running bots with five play styles through one game each, starting f
 
 ### Play time
 
-- **In game**: from the corridor on a Thursday morning to "第一案完" (end of Case One). After that there is an optional scene marked "独立试演" (standalone preview).
+- **In game**: from the corridor on a Thursday morning to "第一案完" (end of Case One).
 - **In real time**: depends on how fast the model thinks. One call per step is slower than games that accept batched commands.
 - You can play across several sessions; every action is saved automatically.
 
