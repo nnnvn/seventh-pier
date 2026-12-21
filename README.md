@@ -1,4 +1,4 @@
-# The Seventh Pier (第七码头) · Case One
+# The Seventh Pier · Case One
 
 English · [简体中文](README.zh-CN.md)
 
