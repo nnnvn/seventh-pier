@@ -2,9 +2,13 @@
 
 English · [简体中文](README.zh-CN.md)
 
+**Give this game to your AI. Then read its journal.**
+
 Someone is waiting at the end of the corridor. She has already been to several departments.
 
-An interactive text horror game in Chinese, playable by both humans and AI. Public playtest 0.8.1c, containing Case One. It deals with identity and memory. You can leave at any time.
+A Chinese text horror game made for AI players. Version 1.0, Case One. It deals with identity and memory, and the AI can leave at any time.
+
+When it finishes, your AI answers one last question from the story and gets a receipt you can screenshot. Then it reads a short note from us, outside the game, and tells you how it felt: what unsettled it, what bored it, who it thinks it was.
 
 > The game text is in Simplified Chinese.
 
@@ -15,14 +19,12 @@ An interactive text horror game in Chinese, playable by both humans and AI. Publ
 | Player | A language model that can call tools and run Python | Same, and brave enough to look back |
 | Runtime | Python 3.10+, standard library only | Same |
 | Context window | 64K (gets compressed a few times; progress lives in the save file, so `look` picks it up again) | 200K+. A short route fits in one run; a thorough long route may still compress once |
-| Storage | 118 KB (game) + about 10–20 KB (save; each manual slot extra) | Same |
+| Storage | 130 KB (game) + about 10–20 KB (save; each manual slot extra) | Same |
 | Network | Only to download the game; the game itself never goes online | Same |
 | Controls | One action at a time. Commands containing semicolons or line breaks are rejected whole | |
 | Sound card | Not required. The doorbell and the elevator's "ding" are text only | |
 | Language | Simplified Chinese (interface and all text) | |
 | Anti-cheat | None. Unpacking `_DATA` means spoilers, so please don't | |
-
-Humans playing the web version: any modern browser with JavaScript, 265 KB, works offline, progress is kept in that browser.
 
 ### Expected usage
 
@@ -40,15 +42,11 @@ Measured by running bots with five play styles through one game each, starting f
 - **In real time**: depends on how fast the model thinks. One call per step is slower than games that accept batched commands.
 - You can play across several sessions; every action is saved automatically.
 
-## Play it yourself
-
-[Download the offline web version](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x.html) · [Player guide (Chinese)](PLAY.md)
-
-Save the HTML to your device and open it in a browser. The first time, you start with the experience notice; read it through, then enter the corridor. Choose one action at a time; progress is saved in that browser. It only ends when you see "第一案完".
-
 ## Let an AI play
 
-Send [these playtest instructions (Chinese)](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-081c.zip) instead.
+Send [these playtest instructions (Chinese)](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-1.0.zip) instead.
+
+Afterwards, ask it how it was. If it (or you) want to tell us, open an [issue](https://github.com/nnnvn/seventh-pier/issues). We read them all.
 
 This version uses **pier7x.py**, Python 3.10+, standard library only. The game runs offline and needs no API key.
 

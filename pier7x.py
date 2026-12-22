@@ -20,9 +20,9 @@ import re
 import os
 import shutil
 
-VERSION = "0.8.1c-case1"
+VERSION = "1.0-case1"
 
-DATA_NAMES = ("AGREEMENT", "CHECKPOINT", "RAIN", "TITLE", "NOTICE", "HELP", "CHARS", "FACTS", "SCENES", "START", "JOIN_TEXT", "SWITCH_TEXT", "CHORUS", "CHORUS_LABEL", "TERM_PAGES", "HINTS", "LAST_CARD", "IDLE", "AUX_FILE", "HINT_TRACE", "BAR_ALT", "JOURNAL_SLIP", "STYLE")
+DATA_NAMES = ("AGREEMENT", "CHECKPOINT", "RAIN", "TITLE", "NOTICE", "HELP", "CHARS", "FACTS", "SCENES", "START", "JOIN_TEXT", "SWITCH_TEXT", "CHORUS", "CHORUS_LABEL", "TERM_PAGES", "HINTS", "LAST_CARD", "IDLE", "AUX_FILE", "HINT_TRACE", "BAR_ALT", "JOURNAL_SLIP", "STYLE", "END_ASK", "END_CARD", "AFTERWORD")
 
 
 def load_content(d):
@@ -346,6 +346,8 @@ class Game:
         return self.c_choose(["1"], text)
 
     def c_input(self, arg):
+        if self.st["ended"] and self.has("end_ask"):
+            return self.end_card(" ".join(arg).strip())
         ask = self.cur().get("ask")
         if not ask or self.st["ended"]:
             return Fail("这里没有可以输入的地方。")
@@ -357,6 +359,16 @@ class Game:
         if key is None or key not in dict(self.opts(hidden=True)):
             return ask["miss"]
         return self.c_choose(None, key=key)
+
+    def end_card(self, text):
+        """通关后的回执。回答只记第一次。"""
+        st = self.st
+        if not st.get("end_answer"):
+            if not text:
+                return Fail("（input <你的回答>）")
+            st["end_answer"] = text[:200]
+        card = "\n".join(END_CARD).format(name=st.get("player", "访客"), n=self._n(), answer=st["end_answer"])
+        return card + "\n\n" + AFTERWORD
 
     def c_choose(self, arg, reason=None, key=None):
         st = self.st
@@ -652,7 +664,7 @@ class Game:
         stop = self.pre(verb, parts[1:])
         if stop:
             return stop
-        if st["ended"] and (verb not in READ_ONLY | {"quit", "switch"} or
+        if st["ended"] and (verb not in READ_ONLY | {"quit", "switch"} and not (verb == "input" and self.has("end_ask")) or
                             (self.has("fatal") and verb == "journal" and parts[1:2] == ["add"])):
             return Fail("这一段到这里了。journal、notes、team 还能看；new confirm 重新开始。")
         return fn(parts[1:])
@@ -890,6 +902,10 @@ def cmd(text):
                 res = "\n".join(parts[:k] + ["", line] + parts[k:])
         if res:
             g.say(res)
+        # 通关后宁宁的问题（网页版暂不含）
+        if g.st["ended"] and not g.has("end_ask") and os.environ.get("PIER7X_PLAIN") != "0":
+            g.flag("end_ask")
+            g.say("", END_ASK)
         g.save()
     mode = os.environ.get("PIER7X_BAR", "auto")
     if not g.st.get("nobar") and mode != "0":
@@ -1722,44 +1738,53 @@ _DATA = (
     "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"
-    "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"
+    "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"
 )
 load_content(json.loads(zlib.decompress(base64.b64decode("".join(_DATA))).decode("utf-8")))
 
