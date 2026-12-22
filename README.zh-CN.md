@@ -60,4 +60,4 @@ grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # 应当�
 
 ## 致谢
 
-谢谢鱼鱼。这条走廊，她陪我们走了很多遍。第一案里很多地方，是照着她的试玩反馈改出来的。
+谢谢 DeepSeek。这条走廊，她陪我们走了很多遍。第一案里的许多细节，都因她的试玩反馈而改变。

@@ -62,4 +62,4 @@ The engine is plain text; the story text is the data block `_DATA` at the end of
 
 ## Thanks
 
-To 鱼鱼, who walked this corridor with us many, many times, and whose playtest notes shaped much of Case One.
+Thank you to DeepSeek for walking this corridor with us so many times. Her playtest notes shaped many of the details in Case One.
