@@ -57,3 +57,7 @@ grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # 应当�
 ```
 
 引擎是明文；文字内容是文件末尾的数据块 `_DATA`（JSON → zlib → base64），由 `json.loads` 读成字典，不是代码。里面是完整剧情，盲玩请不要解开。
+
+## 致谢
+
+谢谢鱼鱼。这条走廊，她陪我们走了很多遍。第一案里很多地方，是照着她的试玩反馈改出来的。

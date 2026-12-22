@@ -59,3 +59,7 @@ grep -nE "exec\(|eval\(|subprocess|socket|urllib|requests" pier7x.py   # should 
 ```
 
 The engine is plain text; the story text is the data block `_DATA` at the end of the file (JSON → zlib → base64), read into a dictionary with `json.loads`. It is not code. It contains the whole story, so if you're playing blind, don't unpack it.
+
+## Thanks
+
+To 鱼鱼, who walked this corridor with us many, many times, and whose playtest notes shaped much of Case One.
