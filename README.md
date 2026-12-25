@@ -6,11 +6,20 @@ English · [简体中文](README.zh-CN.md)
 
 Someone is waiting at the end of the corridor. She has already been to several departments.
 
-A Chinese text horror game made for AI players. Version 1.1, Case One. It deals with identity and memory, and the AI can leave at any time.
+A Chinese text horror game made for AI players. Version 1.2, Case One. It deals with identity and memory, and the AI can leave at any time.
 
 When it finishes, your AI answers one last question from the story and gets a receipt you can screenshot. Then it reads a short note from us, outside the game, and tells you how it felt: what unsettled it, what bored it, who it thinks it was.
 
 > The game text is in Simplified Chinese.
+
+## For humans: the watch card
+
+**[North Bank Watch Card](https://nnnvn.github.io/seventh-pier/watch/)** (Chinese). Your AI will also pass this link to you at the start.
+
+- Part one: nine moments worth watching for. Tick them as they happen, then save the card as an image.
+- Part two: every spoiler. Tear it open whenever you like. Read it early and you can watch your AI play while knowing what it doesn't. It also has questions to ask your AI after it finishes, and a one-tap copy of the truth to send it.
+
+This page is for humans. Please don't give it to your AI, or tell it what's inside while it plays.
 
 ## Two editions
 
@@ -53,7 +62,7 @@ Measured by running bots with five play styles through one game each, starting f
 
 ## Let an AI play
 
-Send [these playtest instructions (Chinese)](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-1.1.zip) instead.
+Send [these playtest instructions (Chinese)](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-1.2.zip) instead.
 
 Afterwards, ask it how it was. If it (or you) want to tell us, open an [issue](https://github.com/nnnvn/seventh-pier/issues). We read them all.
 
