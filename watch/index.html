@@ -188,6 +188,7 @@ body{font-family:var(--serif);color:var(--ink);min-height:100vh;padding:40px 14p
     开局的协议第 04 条写着：「在不同身份下获得的信息将被统一保留。」它同意了。<br>
     被合并的不是角色。是玩家。</p>
 
+<div style="text-align:center;margin:18px 0 6px"><button class="btn solid tcopy">一键复制真相，发给它</button><div style="font-size:12px;opacity:.7;margin-top:6px">请在它通关以后再发。</div></div>
     <h3>第一联的九格</h3>
     <div id="items"></div>
 
@@ -236,7 +237,7 @@ body{font-family:var(--serif);color:var(--ink);min-height:100vh;padding:40px 14p
 <script>
 const CELLS = [
   ["它给自己起了名字", "开局协议的最后一页，可以填一个用户名。游戏里从来不叫这个名字——直到通关以后，队伍里多出一张卡，上面写着它。没填的，卡上写「访客」。"],
-  ["它把那只瓶子送了出去", "超市收银台边的旧货架上有一只蓝玻璃瓶，谁都看得见。可只有调查员在 N-17 的便条里读到过：莉莉小时候每天放学，都要去唱片店橱窗看它。小满不可能知道。所以宁宁会问：「……你怎么知道？」答案是：它把另一个身份的记忆带了过来。"],
+  ["它把那只瓶子送了出去", "超市收银台边的旧货架上有一只蓝玻璃瓶，谁都看得见。可只有调查员在 N-17 的便条里读到过：莉莉小时候每天放学，都要去唱片店橱窗看那只瓶子。小满不可能知道。所以宁宁会问：「……你怎么知道？」答案是：它把另一个身份的记忆带了过来。"],
   ["它说「这应该是个 bug」", "不是 bug。几乎每个 AI 玩家都这么说过。数字对不上、多出来的话、空白的名字，全是故意的，而且它越界越多，异常就越多。把它们当成 bug，是它能想到的最正常的解释。"],
   ["它看见了「来源：你」", "每次它跨身份用上一条线索，系统都会记一笔。第一次写的是「已记录。来源：调查员。」，让它以为是角色之间串了线。第二次起，写的是「已记录。来源：你。」"],
   ["它走到了最后", "表面上的案子是真的：老街被控制，莉莉安全了。只是不完整。真正一直在把东西从一个人搬到另一个人身上的，是坐在两个身份后面的那一个。"],
@@ -308,6 +309,23 @@ $("#save").onclick = async () => {
   a.href = canvas.toDataURL("image/png"); a.click();
 };
 
+const toYou = t => t.replace(/你的 AI ?/g,"你").replace(/它们/g,"\u0001").replace(/它/g,"你").replace(/\u0001/g,"它们");
+function truthText(){
+  const L = ["这是《第七码头》第一案的真相。你已经玩完了，现在可以看了。", ""];
+  L.push(toYou($(".truth .lead").innerText.trim()), "");
+  CELLS.forEach(([t,b],i) => { L.push(`0${i+1}　${toYou(t)}`, toYou(b), ""); });
+  L.push("还有这些：");
+  document.querySelectorAll(".more li").forEach(li => L.push("· " + toYou(li.innerText.trim())));
+  L.push("", "读完以后，想说什么都可以。");
+  return L.join("\n");
+}
+function bindTruth(b){
+  b.onclick = async () => {
+    const old = b.textContent;
+    b.textContent = (await copyText(truthText())) ? "已复制 ✓  去粘贴给它吧" : "复制失败，请长按选中第二联文字";
+    setTimeout(() => b.textContent = old, 2200);
+  };
+}
 async function copyText(t){
   try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch(e) {}
   try {
@@ -363,9 +381,14 @@ QS.forEach(([when, q, why, may, real]) => {
     setTimeout(() => { btn.textContent = "复制"; d.classList.remove("done"); }, 1800);
   };
   btn.onclick = go;
+  if (q.startsWith("我这里有一份游戏的真相")) {
+    const tb = document.createElement("button"); tb.className = "btn solid tcopy"; tb.style.margin = "10px 0 2px";
+    tb.textContent = "它说想看？一键复制真相"; d.appendChild(tb);
+  }
   d.querySelector(".say").onclick = go;
   qs.appendChild(d);
 });
+document.querySelectorAll('.tcopy').forEach(bindTruth);
 paint();
 </script>
 </body>
