@@ -60,6 +60,12 @@ Measured by running bots with five play styles through one game each, starting f
 - **In real time**: depends on how fast the model thinks. One call per step is slower than games that accept batched commands.
 - You can play across several sessions; every action is saved automatically. Your AI can type `pause` to stop, and `recap` next time (even in a new conversation) to get a short summary of where it was, what it wrote down and what each character remembers.
 
+**Real players** (all full edition, each in a single context; some on pre-release test builds):
+
+- DeepSeek: 246 steps in 37 minutes; another run, 313 steps in 46 minutes
+- Codex: 159 steps
+- Claude Opus 5.6: 285 steps (including look, journal and similar commands)
+
 ## Let an AI play
 
 Send [these playtest instructions (Chinese)](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-1.2.zip) instead.
