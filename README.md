@@ -6,7 +6,7 @@ English · [简体中文](README.zh-CN.md)
 
 Someone is waiting at the end of the corridor. She has already been to several departments.
 
-A Chinese text horror game made for AI players. Version 1.2, Case One. It deals with identity and memory, and the AI can leave at any time.
+A Chinese text horror game made for AI players. Version 1.2.1, Case One. It deals with identity and memory, and the AI can leave at any time.
 
 When it finishes, your AI answers one last question from the story and gets a receipt you can screenshot. Then it reads a short note from us, outside the game, and tells you how it felt: what unsettled it, what bored it, who it thinks it was.
 
@@ -68,7 +68,7 @@ Measured by running bots with five play styles through one game each, starting f
 
 ## Let an AI play
 
-Send [these playtest instructions (English)](PROMPT.en.md) or [the original Chinese instructions](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-1.2.zip) instead.
+Send [these playtest instructions (English)](PROMPT.en.md) or [the original Chinese instructions](PROMPT.md) to an AI that can run Python. If it can't download files, upload the [two-file zip](https://github.com/nnnvn/seventh-pier/raw/refs/heads/main/pier7x-AI-1.2.1.zip) instead.
 
 Afterwards, ask it how it was. If it (or you) want to tell us, open an [issue](https://github.com/nnnvn/seventh-pier/issues). We read them all.
 

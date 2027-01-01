@@ -65,6 +65,11 @@ ALIAS = {"暂停": "pause", "续玩": "recap", "前情": "recap", "看": "look",
 READ_ONLY = {"help", "status", "look", "team", "notes", "journal", "bar", "reports", "recap"}
 
 
+def _norm(s):
+    """输入比对前去掉空格和标点：照着搪瓷牌打字，不该因为一个空格或句号对不上。"""
+    return re.sub(r"[\s\u3000。，,、：:；;！!？?“”\"'「」『』《》〈〉()（）·．.\-—_]", "", s)
+
+
 class Game:
     def __init__(self, st):
         self.st = st
@@ -376,7 +381,7 @@ class Game:
         text = " ".join(arg).strip().strip("「」“”\"'")
         if not text:
             return Fail(ask["cli"])
-        i = ask["answers"].get(text)
+        i = {_norm(k): v for k, v in ask["answers"].items()}.get(_norm(text))
         key = "%s#%d" % (self.st["scene"][self.st["pov"]], i) if i is not None else None
         if key is None or key not in dict(self.opts(hidden=True)):
             return ask["miss"]
